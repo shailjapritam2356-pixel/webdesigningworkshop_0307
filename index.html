@@ -1,21 +1,189 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Famous Monument</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1= align ="center">Famous Monument</h1>
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">Shop<span>Ease.</span></a>
 
-    <figure align="center">
-        <img src="https://media.istockphoto.com/id/590142600/photo/taj-mahal-in-sunset-light-agra-india.jpg?s=612x612&w=0&k=20&c=bU2G3YsGuaSgNo5rkOwzXl8rBtn_0NYKwY3-YHJZgGs="
-             alt="A beautiful view of the Taj Mahal in Agra, India"
-             width="400"
-             height="250">
-        <figcaption align="center">
-            Figure 1: The Taj Mahal – Agra, India
-        </figcaption>
-    </figure>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <button id="loginBtn">Login</button>
+            <button id="cartBtn" class="cart-btn">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">WELCOME TO SHOPEASE</p>
+        <h1>Discover Your Style.<br>Shop Your Way.</h1>
+        <p>
+            Explore amazing products at amazing prices.
+            Your favourite shopping destination is here!
+        </p>
+        <a href="#products" class="shop-btn">Shop Now →</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+             alt="Shopping store">
+    </div>
+</section>
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+    <input type="text" id="searchInput"
+           placeholder="Search for products...">
+    <button id="searchBtn">Search</button>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+    <h2>Shop By Category</h2>
+    <p class="subtitle">Explore our popular categories</p>
+
+    <div class="category-container">
+        <button class="category-card" data-category="Fashion">
+            👗 <h3>Fashion</h3>
+        </button>
+
+        <button class="category-card" data-category="Electronics">
+            💻 <h3>Electronics</h3>
+        </button>
+
+        <button class="category-card" data-category="Accessories">
+            ⌚ <h3>Accessories</h3>
+        </button>
+
+        <button class="category-card" data-category="Home">
+            🏠 <h3>Home Decor</h3>
+        </button>
+    </div>
+
+    <button id="showAll" class="show-all">Show All Products</button>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+    <h2>Featured Products</h2>
+    <p class="subtitle">Handpicked products just for you</p>
+
+    <div class="product-container" id="productContainer">
+        <!-- Products will be added using JavaScript -->
+    </div>
+
+    <p id="noProducts" class="no-products">
+        No products found!
+    </p>
+</section>
+
+<!-- OFFER SECTION -->
+<section class="offer" id="about">
+    <h2>Special Shopping Offer!</h2>
+    <p>Get amazing deals on your favourite products.</p>
+    <a href="#products">Explore Deals →</a>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <h2>ShopEase.</h2>
+    <p>Your one-stop destination for all shopping needs.</p>
+    <p>Email: support@shopease.com</p>
+    <p class="copyright">
+        © 2026 ShopEase. All Rights Reserved.
+    </p>
+</footer>
+
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <button class="close-btn" data-close="cartModal">×</button>
+        <h2>My Shopping Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <h3 class="total">
+            Total: ₹<span id="cartTotal">0</span>
+        </h3>
+
+        <button id="checkoutBtn" class="main-btn">
+            Proceed to Checkout
+        </button>
+    </div>
+</div>
+
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <button class="close-btn" data-close="loginModal">×</button>
+
+        <h2>Welcome to ShopEase</h2>
+        <p>Enter your details to continue</p>
+
+        <form id="loginForm">
+            <input type="text" id="userName"
+                   placeholder="Enter your name" required>
+
+            <input type="email" id="userEmail"
+                   placeholder="Enter your email" required>
+
+            <button type="submit" class="main-btn">
+                Login
+            </button>
+        </form>
+
+        <p id="loginMessage"></p>
+    </div>
+</div>
+
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+        <button class="close-btn" data-close="checkoutModal">×</button>
+
+        <h2>Checkout</h2>
+        <p>Enter your delivery details</p>
+
+        <form id="checkoutForm">
+            <input type="text" id="customerName"
+                   placeholder="Full Name" required>
+
+            <input type="tel" id="phone"
+                   placeholder="Phone Number" pattern="[0-9]{10}" required>
+
+            <textarea id="address"
+                      placeholder="Delivery Address" required></textarea>
+
+            <button type="submit" class="main-btn">
+                Place Demo Order
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- JAVASCRIPT FILE -->
+<script src="script.js"></script>
 
 </body>
 </html>
